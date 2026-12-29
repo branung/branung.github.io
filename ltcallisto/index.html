@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LTCallisto</title>
+<title>LTCallisto | Shogo, Blood II and NOLF 2 on Windows, Linux and macOS</title>
 <meta name="viewport-fit-sides" content="cover">
-<meta name="description" content="LTCallisto | Shogo, Blood II and No One Lives Forever 2 On Modern Platforms. Download the latest build for Windows, Linux or macOS.">
+<meta name="description" content="LTCallisto is a source port of the LithTech Jupiter engine that runs Shogo, Blood II, Die Hard: Nakatomi Plaza and No One Lives Forever 2 on modern Windows, Linux and macOS.">
+<link rel="canonical" href="https://branung.github.io/ltcallisto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LTCallisto">
+<meta property="og:title" content="LTCallisto | Shogo, Blood II and NOLF 2 on Windows, Linux and macOS">
+<meta property="og:description" content="LTCallisto is a source port of the LithTech Jupiter engine that runs Shogo, Blood II, Die Hard: Nakatomi Plaza and No One Lives Forever 2 on modern Windows, Linux and macOS.">
+<meta property="og:url" content="https://branung.github.io/ltcallisto/">
+<meta property="og:image" content="https://branung.github.io/ltcallisto/ltcallisto.png">
+<meta property="og:image:alt" content="LTCallisto logo">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +171,15 @@ details.all[open] summary::after { content: " \25B4"; }
 .builds .na { color: var(--ink-dim); font-size: 0.875rem; }
 .notes-link { display: block; text-align: center; margin-top: 10px; font-size: 0.875rem; }
 
+/* ---------- About ---------- */
+.about { padding-block: clamp(36px, 6vw, 64px); }
+.about section { max-width: 68ch; margin: 0 auto; }
+.about section + section { margin-top: 36px; }
+h2 { font: 600 1.5rem/1.2 var(--font-display); letter-spacing: 0.02em; margin: 0 0 12px; }
+.about p { margin: 0 0 12px; }
+.about ul, .about ol { margin: 0 0 12px; padding-left: 1.4em; }
+.about li { margin-bottom: 6px; }
+
 footer {
   border-top: 1px solid var(--slab-edge);
   padding-block: 32px 40px;
@@ -181,10 +199,10 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="ltcallisto.png" width="163" height="200" alt="LTCallistoLogo">
+    <img class="logo" src="ltcallisto.png" width="163" height="200" alt="LTCallisto logo">
     <h1>LTCallisto</h1>
     <p class="lede">A modernized, all-in-one version of the Lithtech&nbsp;Jupiter engine focused on backward compatibility.</p>
-    <p class="lede-sub">Currently supports Shogo, Blood II, and No One Lives Forever&nbsp;2.</p>
+    <p class="lede-sub">Currently supports Shogo, Blood&nbsp;II, Die&nbsp;Hard: Nakatomi&nbsp;Plaza, and No One Lives Forever&nbsp;2.</p>
 
     <div class="download" id="download">
       <a class="btn" id="dl-btn" href="https://github.com/branung/LTCallisto/releases/latest" rel="noopener">
@@ -206,9 +224,38 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   </div>
 </header>
 
+<main class="about">
+  <div class="wrap">
+    <section>
+      <h2>What is LTCallisto?</h2>
+      <p>LTCallisto is a source port of LithTech Jupiter, the engine behind No One Lives Forever&nbsp;2. It adds compatibility with earlier versions of LithTech, so older games can run on the same engine on modern Windows, Linux and macOS.</p>
+    </section>
+    <section>
+      <h2>Supported games</h2>
+      <ul>
+        <li>Shogo: Mobile Armor Division</li>
+        <li>Blood II: The Chosen and its Nightmares Expansion</li>
+        <li>Die Hard: Nakatomi Plaza</li>
+        <li>No One Lives Forever 2: A Spy in H.A.R.M.'s Way (experimental)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How to install</h2>
+      <p>Note: You'll need your own copy of each game.</p>
+      <ol>
+        <li>Download LTCallisto for your system and extract it.</li>
+        <li>Open LTCallisto and pick a game.</li>
+        <li>Press Browse and choose the folder that holds the game's <code>.rez</code> files, then launch it.</li>
+      </ol>
+      <p><strong>macOS:</strong> the app isn't notarized by Apple, so macOS may block it the first time. If it does, go to System Settings &gt; Privacy &amp; Security and choose Open Anyway.</p>
+      <p><strong>Linux:</strong> SDL2, OpenAL, mpg123 and a Vulkan driver need to be installed on your system.</p>
+    </section>
+  </div>
+</main>
+
 <footer>
   <div class="wrap">
-    <p>LTCallisto is built on the source release of the LithTech Jupiter engine. Shogo, Blood&nbsp;II and No One Lives Forever&nbsp;2 belong to their owners. No game data is included.</p>
+    <p>LTCallisto is built on the source release of the LithTech Jupiter engine. Shogo, Blood&nbsp;II, Die&nbsp;Hard: Nakatomi&nbsp;Plaza and No One Lives Forever&nbsp;2 belong to their owners. No game data is included.</p>
     <nav aria-label="Project links">
       <a href="https://github.com/branung/LTCallisto" rel="noopener">Source</a>
       <a href="https://github.com/branung/LTCallisto/releases" rel="noopener">Releases</a>
