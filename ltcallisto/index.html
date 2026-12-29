@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LTCallisto</title>
 <meta name="viewport-fit-sides" content="cover">
-<meta name="description" content="LTCallisto | Shogo, Blood II and No One Lives Forever 2 On Modern Platforms. Download the latest build for Windows or Linux.">
+<meta name="description" content="LTCallisto | Shogo, Blood II and No One Lives Forever 2 On Modern Platforms. Download the latest build for Windows, Linux or macOS.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,6 +198,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
         <ul class="builds" id="builds-list">
           <li><span class="plat">Windows 64-bit</span><span class="file">LTCallisto-win64_v&hellip;.zip</span></li>
           <li><span class="plat">Linux x86-64</span><span class="file">LTCallisto-linux64_v&hellip;.tar.gz</span></li>
+          <li><span class="plat">macOS (Apple Silicon)</span><span class="file">LTCallisto-macos-arm64_v&hellip;.zip</span></li>
         </ul>
         <a class="notes-link" id="notes-link" href="https://github.com/branung/LTCallisto/releases" rel="noopener">Release notes and earlier builds</a>
       </details>
@@ -219,12 +220,13 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 <script>
 (function () {
   // Releases come from this repository. Assets are named the way the launcher's updater expects them:
-  // LTCallisto-<arch>_v<stamp>.zip (Windows) or .tar.gz (Linux).
+  // LTCallisto-<arch>_v<stamp>.zip (Windows, macOS) or .tar.gz (Linux).
   var REPO = 'branung/LTCallisto';
   var RELEASES = 'https://github.com/' + REPO + '/releases';
   var BUILDS = [
     { arch: 'win64', label: 'Windows 64-bit', ext: '.zip' },
-    { arch: 'linux64', label: 'Linux x86-64', ext: '.tar.gz' }
+    { arch: 'linux64', label: 'Linux x86-64', ext: '.tar.gz' },
+    { arch: 'macos-arm64', label: 'macOS (Apple Silicon)', ext: '.zip' }
   ];
 
   var btn = document.getElementById('dl-btn');
@@ -240,12 +242,31 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     return e;
   }
 
-  // Which build this visitor wants: 'win64', 'linux64', or an unsupported platform ('mac', 'mobile').
+  function gpuName() {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl');
+      var info = gl.getExtension('WEBGL_debug_renderer_info');
+      return String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function detectMac() {
+    function byGpu() { return /Intel|AMD|Radeon|NVIDIA|GeForce/i.test(gpuName()) ? 'mac-intel' : 'macos-arm64'; }
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      return navigator.userAgentData.getHighEntropyValues(['architecture'])
+        .then(function (v) { return v.architecture === 'arm' ? 'macos-arm64' : v.architecture === 'x86' ? 'mac-intel' : byGpu(); })
+        .catch(byGpu);
+    }
+    return Promise.resolve(byGpu());
+  }
+
   function detect() {
     var ua = navigator.userAgent || '';
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1)) return Promise.resolve('mobile');
-    if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) return Promise.resolve('mac');
+    if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) return detectMac();
     if (/Win/i.test(plat) || /Windows/i.test(ua)) {
       var guess = /Win64|WOW64|x64/i.test(ua) ? 'win64' : 'win32';
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
@@ -326,15 +347,15 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       if (release.html_url) notes.href = release.html_url;
     }
 
-    if (want === 'mac') return disable('Not available for macOS yet', 'LTCallisto runs on Windows and Linux. All downloads are listed below.');
-    if (want === 'mobile') return disable('Not available on phones or tablets', 'LTCallisto runs on Windows and Linux PCs.');
+    if (want === 'mac-intel') return disable('Not available for Intel Macs', 'On a Mac, LTCallisto needs Apple Silicon. All downloads are listed below.');
+    if (want === 'mobile') return disable('Not available on phones or tablets', 'LTCallisto runs on Windows and Linux PCs and Apple Silicon Macs.');
 
     if (!release) {
       // The GitHub API is unreachable or rate-limited: send them to the releases page.
       fillList(null);
       label.textContent = 'Download from GitHub Releases';
       btn.href = RELEASES + '/latest';
-      setMeta(['Windows 64-bit and Linux x86-64 builds']);
+      setMeta(['Windows 64-bit, Linux x86-64 and macOS (Apple Silicon) builds']);
       return;
     }
 
@@ -348,7 +369,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
     btn.href = asset.browser_download_url;
     label.textContent = 'Download for ' + build.label;
-    setMeta([release.tag_name, size(asset.size), date(release.published_at)]);
+    setMeta([release.tag_name, size(asset.size), date(release.published_at), want === 'macos-arm64' ? 'Requires an M1 or later' : '']);
   });
 })();
 </script>
